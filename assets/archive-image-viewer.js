@@ -23,6 +23,12 @@
   counter.setAttribute("role","status");
   const stage = element("div","rx-photo-stage");
   const display = element("img","rx-photo-full");
+  const firstOriginal = figures[0]?.querySelector("img");
+  if (firstOriginal) {
+    display.src = firstOriginal.currentSrc || firstOriginal.getAttribute("src") || "";
+    display.alt = firstOriginal.alt || "";
+    display.loading = "lazy";
+  }
   const caption = element("p","rx-photo-caption");
   toolbar.append(previous,counter,next,zoom,close);
   stage.append(display);
