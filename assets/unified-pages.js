@@ -2,7 +2,7 @@
 (()=>{"use strict";
 const ready=()=>{
   if(document.documentElement.dataset.rxPage==="editorial-home"||location.pathname==="/"||location.pathname==="/index.html")return;
-  if(document.querySelector(".rx-universal"))return;
+  if(document.querySelector(".rx-universal, header[data-rx-unified]"))return;
   const page=location.pathname.split("/").pop()||"index.html";
   const inGrants=location.pathname.includes("/grants/");
   const root="/";
