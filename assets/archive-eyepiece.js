@@ -48,7 +48,6 @@
   bar.append(title, close);
   const lens = create("div", "rx-optics-lens");
   const image = create("img", "rx-optics-image");
-  image.src = specimens[0].src;
   image.alt = "";
   lens.append(image);
   const notes = create("div", "rx-optics-notes");

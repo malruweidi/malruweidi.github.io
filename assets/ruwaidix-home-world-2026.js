@@ -136,10 +136,10 @@
         '<span class="rx-world-desk-print-caption">'+both(p.en,p.ar)+'</span>'+
         '<a href="'+p.url+'" tabindex="'+(i===0?'0':'-1')+'">'+both("Open the record","افتح السجل")+' ↗</a></div>').join("")+
       '</div>';
-    // Place the photographic desk in Act IV right after Selected Publications.
-    const selectedPubs=$("#selected-publications");
+    // Story content is intentionally folded away in the complete record.
+    // The photographic desk belongs in the visible narrative after Moving Moments.
     const moments=$("#rx-moving-moments");
-    (selectedPubs||moments||story.closest("details")||story).insertAdjacentElement("afterend",desk);
+    (moments||story.closest("details")||story).insertAdjacentElement("afterend",desk);
     const cards=[...desk.querySelectorAll(".rx-world-desk-print")];
     const count=$(".rx-world-desk-count",desk);
     let active=0;
@@ -178,12 +178,16 @@
     front(0);
     window.addEventListener("resize",()=>front(active),{passive:true});
 
-    // Keep the documentary chapter navigator inside #film directly below the player
-    // so viewers can jump straight into any timestamped scene without leaving the theatre.
+    // Relocate the original interactive film chapter navigator, with its
+    // timestamp links and attached seeking listeners intact, under the desk.
+    // The documentary remains in the film section; the scene finder appears
+    // here as a distinct, clearly labelled filmstrip beside the photo archive.
     const sheet=document.querySelector(".home-contact-sheet");
     if(sheet){
+      sheet.classList.add("rx-world-desk-scenes");
       const heading=sheet.querySelector("#home-film-chapters");
       if(heading)heading.innerHTML=both("Find a scene in the documentary","اختر مشهدًا من الفيلم الوثائقي");
+      desk.appendChild(sheet);
     }
     observe(desk);
   }
@@ -234,19 +238,14 @@
     const event=make("aside","rx-world-festival");event.id="rx-world-festival";
     event.innerHTML='<div class="rx-world-festival-lead">'+
       '<span class="rx-world-festival-stamp">ACS / 2017</span>'+
-      '<button type="button" class="rx-world-festival-trigger" aria-pressed="true" aria-controls="rx-world-festival-image">'+
-        both("Hide archival photograph","إخفاء الصورة الأرشيفية")+'</button></div>'+
-      '<figure id="rx-world-festival-image"><img src="/assets/oct12-owner-photos/acs-chapter-recognition-2017.webp" loading="lazy" alt="Archival image of ACS chapter recognition in 2017"/>'+
+      '<button type="button" class="rx-world-festival-trigger" aria-pressed="false" aria-controls="rx-world-festival-image">'+
+        both("An archival moment ↗","لحظة من الأرشيف ↗")+'</button></div>'+
+      '<figure id="rx-world-festival-image" hidden><img src="/assets/oct12-owner-photos/acs-chapter-recognition-2017.webp" loading="lazy" alt="Archival image of ACS chapter recognition in 2017"/>'+
         '<figcaption>'+both("American Chemical Society student-chapter archive, 2017","أرشيف الفصل الطلابي للجمعية الكيميائية الأمريكية، ٢٠١٧")+
         ' · <a href="/engagement.html">'+both("Read the community record","اقرأ سجل الأنشطة")+' ↗</a></figcaption></figure>';
     $(".rx-world-archive-bridge-cards",bridge).appendChild(event);
     const btn=$(".rx-world-festival-trigger",event),figure=$("figure",event);
-    btn.addEventListener("click",()=>{
-      const yes=btn.getAttribute("aria-pressed")!=="true";
-      btn.setAttribute("aria-pressed",String(yes));
-      figure.hidden=!yes;
-      btn.innerHTML=yes?both("Hide archival photograph","إخفاء الصورة الأرشيفية"):both("An archival moment ↗","لحظة من الأرشيف ↗");
-    });
+    btn.addEventListener("click",()=>{const yes=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(yes));figure.hidden=!yes;});
     observe(event);
   }
 
